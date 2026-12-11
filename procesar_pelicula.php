@@ -2,6 +2,10 @@
 require 'conexion.php';
 session_start();
 
+if (!isset($_SESSION['usuario'])) {
+    header('Location: index.php');
+    exit;
+}
 $titulo      = trim($_POST['titulo'] ?? '');
 $anio        = trim($_POST['anio'] ?? '');
 $director_id = (int) ($_POST['director_id'] ?? 0);
