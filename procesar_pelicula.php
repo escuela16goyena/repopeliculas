@@ -15,7 +15,7 @@ if ($titulo === '' || mb_strlen($titulo) > 120) {
     $errores[] = 'El título es obligatorio y no puede superar los 120 caracteres.';
 }
 if (!ctype_digit($anio) || (int) $anio < 1950 || (int) $anio > 2026) {
-    $errores[] = 'El año tiene que ser un número de cuatro cifras.';
+    $errores[] = 'El año tiene que ser un número entre 1950 y 2026.';
 }
 
 $stmt = mysqli_prepare($conexion, 'SELECT 1 FROM directores WHERE id = ?');

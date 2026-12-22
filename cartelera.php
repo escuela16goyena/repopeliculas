@@ -7,15 +7,11 @@ if (!isset($_SESSION['usuario'])) {
     exit;
 }
 
-$q   = $_GET['q'] ?? '';
-$sql = 'SELECT * FROM peliculas';
-
-if ($q !== '') {
-    $sql .= " WHERE titulo LIKE '%$q%'";
-}
-
-$sql .= ' ORDER BY titulo';
-$resultado = mysqli_query($conexion, $sql);
+$resultado = mysqli_query($conexion,
+    'SELECT peliculas.id, peliculas.titulo, peliculas.anio, directores.nombre
+       FROM peliculas
+       JOIN directores ON peliculas.director_id = directores.id
+      ORDER BY peliculas.titulo');
 
 require 'includes/cabecera.php';
 
@@ -42,13 +38,13 @@ $aviso = $_GET['ok'] ?? '';
 <?php } ?>
 
 <table>
-  <tr><th>Título</th><th>Año</th><th>Director (id)</th><th>Acciones</th></tr>
+  <tr><th>Título</th><th>Año</th><th>Director</th><th>Acciones</th></tr>
 
   <?php while ($fila = mysqli_fetch_assoc($resultado)) { ?>
     <tr>
       <td><?php echo $fila['titulo']; ?></td>
       <td><?php echo $fila['anio']; ?></td>
-      <td><?php echo $fila['director_id']; ?></td>
+      <td><?php echo htmlspecialchars($fila['nombre']); ?></td>
       <td class="acciones">
         <a href="ficha.php?id=<?php echo $fila['id']; ?>">Ver</a>
         <a href="editar.php?id=<?php echo $fila['id']; ?>">Editar</a>

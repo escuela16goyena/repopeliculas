@@ -10,7 +10,7 @@ if (!isset($_SESSION['usuario'])) {
 require 'includes/cabecera.php';
 ?>
 
-<h1>Hola, <?php echo htmlspecialchars($_SESSION['usuario']); ?></h1>
+<h1>Hoa, <?php echo htmlspecialchars($_SESSION['usuario']); ?></h1>
 
 <p>Este es el sistema base de la cartelera. Desde el menú se puede recorrer el listado,
    consultar una ficha, agregar una película, editarla o borrarla.</p>
